@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медь и пепел — студия окрашивания в Москве</title>
+<meta name="description" content="Студия окрашивания в Москве. Подбираем тон под цветотип, отросшие корни и то, сколько времени вы готовы тратить на уход.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Onest:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1EDF2;
+  --ink:#191320;
+  --ink-soft:#5A4F63;
+  --magenta:#C81E6E;
+  --teal:#0C4F4B;
+  --mist:#D9D2DD;
+  --t-10:#DED8D2;
+  --t-9:#C9BBA4;
+  --t-7:#A6672E;
+  --t-6:#8E3B21;
+  --t-4:#4A3228;
+  --t-2:#2A1D18;
+  --display:"Prata",Georgia,serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",monospace;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:300;
+  font-size:clamp(1rem,.55vw + .9rem,1.125rem);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--pad)}
+.eyebrow{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-soft);
+}
+
+/* ---------- шапка ---------- */
+.site-head{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--mist);
+}
+.head-in{display:flex;align-items:center;gap:1.5rem;height:68px}
+.mark{font-family:var(--display);font-size:1.18rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.mark span{color:var(--magenta)}
+.nav{margin-left:auto;display:flex;gap:1.6rem}
+.nav a{font-size:.92rem;text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--body);font-size:.92rem;font-weight:500;
+  padding:.7rem 1.35rem;border-radius:100px;border:1px solid transparent;
+  text-decoration:none;cursor:pointer;transition:transform .18s,background .18s,color .18s;
+}
+.btn-solid{background:var(--magenta);color:#fff}
+.btn-solid:hover{background:#a81659;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:none}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
+/* ---------- первый экран ---------- */
+.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,7vw,6rem)}
+.hero-grid{display:grid;grid-template-columns:104px 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.ladder{display:flex;flex-direction:column;border:1px solid var(--ink);overflow:hidden}
+.tone{
+  position:relative;display:flex;align-items:center;
+  height:clamp(46px,7vw,72px);border:0;padding:0 .6rem;width:100%;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;
+  cursor:default;text-align:left;
+  color:transparent;transition:color .25s,flex .35s;
+}
+.tone + .tone{border-top:1px solid var(--ink)}
+.tone:hover,.tone:focus-visible{color:currentColor}
+.tone[data-light="1"]{color:transparent}
+.tone[data-light="1"]:hover,.tone[data-light="1"]:focus-visible{color:var(--t-2)}
+.tone[data-light="0"]:hover,.tone[data-light="0"]:focus-visible{color:#fff}
+
+.hero-copy{max-width:34ch}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.2rem);margin:.9rem 0 0;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--magenta)}
+.lede{margin-top:1.4rem;max-width:46ch;color:var(--ink-soft);font-size:1.02rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+/* карточка-формула: главный опознавательный знак страницы */
+.ticket{
+  margin-top:2.5rem;max-width:27rem;background:var(--teal);color:var(--paper);
+  padding:1.15rem 1.3rem 1.25rem;border-radius:3px;
+}
+.ticket-head{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.75;padding-bottom:.7rem;border-bottom:1px dashed rgba(241,237,242,.35);
+}
+.ticket-row{display:flex;justify-content:space-between;gap:1rem;padding-top:.7rem;font-size:.94rem}
+.ticket-row span:last-child{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+
+/* ---------- секции ---------- */
+.section{padding-block:clamp(3rem,7vw,5.5rem);border-top:1px solid var(--mist)}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.9rem 1.5rem;margin-bottom:2.5rem}
+.section-head h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+.section-note{color:var(--ink-soft);font-size:.95rem;max-width:38ch;margin-left:auto}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1px;background:var(--mist);border:1px solid var(--mist)}
+.card{background:var(--paper);padding:1.6rem 1.5rem 1.7rem;display:flex;flex-direction:column;gap:.55rem;transition:background .2s}
+.card:hover{background:#fff}
+.code{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--magenta)}
+.code.none{color:var(--mist)}
+.card h3{font-size:1.32rem}
+.card p{color:var(--ink-soft);font-size:.93rem}
+.meta{margin-top:auto;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.8rem;color:var(--ink-soft)}
+.meta b{font-weight:500;color:var(--ink)}
+
+/* ---------- мастера ---------- */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem 2.5rem}
+.person h3{font-size:1.24rem;margin-bottom:.3rem}
+.person .role{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--magenta);text-transform:uppercase}
+.person p{color:var(--ink-soft);font-size:.93rem;margin-top:.6rem}
+.chip{display:inline-block;margin-top:.9rem;padding:.28rem .7rem;border:1px solid var(--mist);border-radius:100px;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+
+/* ---------- запись ---------- */
+.book{display:grid;grid-template-columns:1fr minmax(280px,26rem);gap:clamp(2rem,5vw,4rem);align-items:start}
+.contacts{display:grid;gap:1.4rem;margin-top:2rem}
+.contact-item{display:grid;gap:.2rem}
+.contact-item dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.contact-item dd{margin:0;font-size:1.05rem}
+.contact-item a{text-decoration:none;border-bottom:1px solid var(--magenta);padding-bottom:1px}
+form{display:grid;gap:.9rem;background:#fff;border:1px solid var(--mist);padding:1.6rem 1.5rem}
+label{display:grid;gap:.35rem;font-size:.85rem;color:var(--ink-soft)}
+input,select{
+  font-family:var(--body);font-size:1rem;color:var(--ink);
+  padding:.65rem .75rem;border:1px solid var(--mist);border-radius:2px;background:var(--paper);
+}
+input:focus,select:focus{outline:2px solid var(--magenta);outline-offset:1px}
+.form-note{font-size:.8rem;color:var(--ink-soft)}
+
+/* ---------- подвал ---------- */
+.site-foot{border-top:1px solid var(--mist);padding-block:2.2rem;font-size:.85rem;color:var(--ink-soft)}
+.foot-in{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center}
+.foot-in p{margin-right:auto}
+
+/* ---------- адаптив ---------- */
+@media (max-width:760px){
+  .nav{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .ladder{flex-direction:row}
+  .ladder .tone{height:64px;flex:1;justify-content:center;padding:0;font-size:.62rem}
+  .tone + .tone{border-top:0;border-left:1px solid var(--ink)}
+  .book{grid-template-columns:1fr}
+  .section-note{margin-left:0}
+}
+
+/* ---------- появление ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .tone{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="mark" href="#top">Медь <span>и</span> пепел</a>
+    <nav class="nav">
+      <a href="#uslugi">Услуги</a>
+      <a href="#mastera">Мастера</a>
+      <a href="#zapis">Контакты</a>
+    </nav>
+    <a class="btn btn-solid" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="ladder" role="list" aria-label="Палитра тонов студии">
+        <button class="tone" role="listitem" data-light="1" style="background:#DED8D2" tabindex="0">10.21</button>
+        <button class="tone" role="listitem" data-light="1" style="background:#C9BBA4" tabindex="0">9.1</button>
+        <button class="tone" role="listitem" data-light="0" style="background:#A6672E" tabindex="0">7.43</button>
+        <button class="tone" role="listitem" data-light="0" style="background:#8E3B21" tabindex="0">6.46</button>
+        <button class="tone" role="listitem" data-light="0" style="background:#4A3228" tabindex="0">4.0</button>
+        <button class="tone" role="listitem" data-light="0" style="background:#2A1D18" tabindex="0">2.0</button>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Студия окрашивания · Москва</p>
+        <h1>Найдём вашу <em>формулу</em></h1>
+        <p class="lede">Подбираем тон под цветотип, отросшие корни и то, сколько времени вы готовы тратить на уход. Если осветление вам не подходит, скажем об этом до записи, а не в кресле.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#zapis">Записаться</a>
+          <a class="btn btn-ghost" href="#uslugi">Услуги и цены</a>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-head">Первый визит</div>
+          <div class="ticket-row"><span>Консультация и подбор тона</span><span>0 ₽</span></div>
+          <div class="ticket-row"><span>Диагностика волос</span><span>15 мин</span></div>
+          <div class="ticket-row"><span>Расчёт формулы и стойкости</span><span>при вас</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="uslugi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Услуги</h2>
+        <p class="section-note">Слева от названия — код тона по международной шкале. У стрижки и ухода его нет: там нечего смешивать.</p>
+      </div>
+      <div class="cards reveal">
+        <article class="card">
+          <span class="code">7.43</span>
+          <h3>Окрашивание в один тон</h3>
+          <p>Ровный цвет по всей длине. Подходит, если закрываете седину или возвращаете глубину после отросших корней.</p>
+          <div class="meta"><span>3 ч</span><span><b>от 6 500 ₽</b></span></div>
+        </article>
+        <article class="card">
+          <span class="code">9.1</span>
+          <h3>Air Touch</h3>
+          <p>Мягкое растяжение цвета от корней. Отросшая граница не бросается в глаза, обновлять можно раз в три месяца.</p>
+          <div class="meta"><span>от 5 ч</span><span><b>от 12 000 ₽</b></span></div>
+        </article>
+        <article class="card">
+          <span class="code">10.21</span>
+          <h3>Тонирование</h3>
+          <p>Убирает желтизну после осветления и возвращает блеск. Делается отдельно или сразу после окрашивания.</p>
+          <div class="meta"><span>1 ч 30 мин</span><span><b>от 4 200 ₽</b></span></div>
+        </article>
+        <article class="card">
+          <span class="code">6.46</span>
+          <h3>Переход в рыжий</h3>
+          <p>Самый капризный пигмент: вымывается быстрее прочих. Рассчитываем формулу так, чтобы цвет держался до восьми недель.</p>
+          <div class="meta"><span>4 ч</span><span><b>от 8 900 ₽</b></span></div>
+        </article>
+        <article class="card">
+          <span class="code none">—</span>
+          <h3>Стрижка и укладка</h3>
+          <p>Работаем и с прямыми, и с кудрявыми волосами. Стрижку кудрявых делаем на сухую, чтобы видеть настоящую длину.</p>
+          <div class="meta"><span>1 ч</span><span><b>от 3 000 ₽</b></span></div>
+        </article>
+        <article class="card">
+          <span class="code none">—</span>
+          <h3>Уход-реконструкция</h3>
+          <p>Для волос после осветления. Не красит и не меняет тон — восстанавливает структуру, чтобы концы не ломались.</p>
+          <div class="meta"><span>40 мин</span><span><b>от 2 800 ₽</b></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mastera">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Мастера</h2>
+        <p class="section-note">Записаться можно к конкретному мастеру — скажите имя при подтверждении.</p>
+      </div>
+      <div class="people reveal">
+        <article class="person">
+          <p class="role">Колорист</p>
+          <h3>Вера Ильина</h3>
+          <p>Девять лет в цвете. Ведёт сложные осветления и вытягивает рыжий из тёмной базы без желтизны.</p>
+          <span class="chip">7.43 · 6.46</span>
+        </article>
+        <article class="person">
+          <p class="role">Стилист</p>
+          <h3>Марина Дорн</h3>
+          <p>Шесть лет стрижёт кудрявые волосы. Разбирает форму по завитку, а не по общей длине.</p>
+          <span class="chip">стрижка на сухую</span>
+        </article>
+        <article class="person">
+          <p class="role">Колорист</p>
+          <h3>Лена Пак</h3>
+          <p>Четыре года. Пастельные тона и уход после осветления: если волосы не готовы, предложит подождать.</p>
+          <span class="chip">10.21 · 9.1</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zapis">
+    <div class="wrap book">
+      <div>
+        <div class="section-head reveal" style="margin-bottom:1.2rem">
+          <h2>Запись</h2>
+        </div>
+        <p class="lede reveal" style="margin-top:0">Заполните форму — откроется WhatsApp с готовым сообщением. Ничего не отправится без вашего подтверждения.</p>
+        <dl class="contacts reveal">
+          <div class="contact-item">
+            <dt>Адрес</dt>
+            <dd>Москва, Большая Дмитровка, 12</dd>
+          </div>
+          <div class="contact-item">
+            <dt>Телефон</dt>
+            <dd><a href="tel:+79000000000">+7 900 000-00-00</a></dd>
+          </div>
+          <div class="contact-item">
+            <dt>Часы работы</dt>
+            <dd>Ежедневно, 10:00 — 21:00</dd>
+          </div>
+        </dl>
+      </div>
+
+      <form id="book-form" class="reveal">
+        <label>Как вас зовут
+          <input type="text" name="name" required autocomplete="name" placeholder="Анна">
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00">
+        </label>
+        <label>Услуга
+          <select name="service">
+            <option>Консультация и подбор тона</option>
+            <option>Окрашивание в один тон</option>
+            <option>Air Touch</option>
+            <option>Тонирование</option>
+            <option>Переход в рыжий</option>
+            <option>Стрижка и укладка</option>
+            <option>Уход-реконструкция</option>
+          </select>
+        </label>
+        <button class="btn btn-solid" type="submit">Открыть WhatsApp</button>
+        <p class="form-note">Ответим в течение рабочего дня и подтвердим время.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <p>Медь и пепел — студия окрашивания, Москва</p>
+    <a href="tel:+79000000000">+7 900 000-00-00</a>
+    <span>Ежедневно 10:00 — 21:00</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* появление секций при прокрутке */
+  var items = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* форма собирает готовое сообщение в WhatsApp, бэкенд не нужен */
+  var PHONE = "79000000000";
+  var form = document.getElementById("book-form");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var d = new FormData(form);
+    var text = "Здравствуйте! Хочу записаться."
+      + "\nУслуга: " + d.get("service")
+      + "\nИмя: " + (d.get("name") || "")
+      + "\nТелефон: " + (d.get("phone") || "");
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+})();
+</script>
+
+</body>
+</html>
